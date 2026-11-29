@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "PfAqQfKVw-4tIXOXQ-yveA",
-                      "versao":  "0.26.333.1700",
-                      "programa":  "0.26.333.1653"
+                      "versao":  "0.26.333.1710",
+                      "programa":  "0.26.333.1705"
                   },
     "versao":  1,
     "tela":  {
@@ -66,6 +66,7 @@
                                        "modulolinha",
                                        "tecnico",
                                        "tc",
+                                       "clinum",
                                        "cliente",
                                        "assunto",
                                        "ilin",
@@ -246,14 +247,23 @@
                                           "vazio":  ""
                                       },
                                       {
+                                          "campo":  "clinum",
+                                          "oculta":  true
+                                      },
+                                      {
                                           "agregacao":  "contagem",
                                           "titulo":  "Linhas",
                                           "oculta":  true
                                       }
                                   ],
-                      "ordenar":  {
-                                      "campo":  "cliente"
-                                  },
+                      "ordenar":  [
+                                      {
+                                          "campo":  "cliente"
+                                      },
+                                      {
+                                          "campo":  "clinum"
+                                      }
+                                  ],
                       "totais":  false,
                       "cabecalhoNegrito":  true,
                       "corCabecalho":  "#B2EBF2",
@@ -317,14 +327,27 @@
                                           "vazio":  ""
                                       },
                                       {
+                                          "campo":  "cliente",
+                                          "oculta":  true
+                                      },
+                                      {
+                                          "campo":  "clinum",
+                                          "oculta":  true
+                                      },
+                                      {
                                           "agregacao":  "contagem",
                                           "titulo":  "Linhas",
                                           "oculta":  true
                                       }
                                   ],
-                      "ordenar":  {
-                                      "campo":  "cliente"
-                                  },
+                      "ordenar":  [
+                                      {
+                                          "campo":  "cliente"
+                                      },
+                                      {
+                                          "campo":  "clinum"
+                                      }
+                                  ],
                       "totais":  false,
                       "cabecalhoNegrito":  true,
                       "corCabecalho":  "#B2EBF2",

@@ -57,10 +57,10 @@
                        {
                            "codigo":  "PfAqQfKVw-4tIXOXQ-yveA",
                            "titulo":  "DM BI - Análise Cliente Goformz",
-                           "versao":  "0.26.333.1700",
+                           "versao":  "0.26.333.1710",
                            "ficheiro":  "DM BI - Análise Cliente Goformz_PfAqQfKVw-4tIXOXQ-yveA.json",
-                           "notas":  "Análise Cliente Goformz: escolher o relatório todo; tempos sem os segundos",
-                           "programa":  "0.26.333.1653",
+                           "notas":  "Análise Cliente Goformz: fichas pelo mesmo cliente",
+                           "programa":  "0.26.333.1705",
                            "ordem":  7
                        }
                    ]
