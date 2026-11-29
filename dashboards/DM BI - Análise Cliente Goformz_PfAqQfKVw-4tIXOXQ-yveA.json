@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "PfAqQfKVw-4tIXOXQ-yveA",
-                      "versao":  "0.26.333.1645",
-                      "programa":  "0.26.333.1634"
+                      "versao":  "0.26.333.1700",
+                      "programa":  "0.26.333.1653"
                   },
     "versao":  1,
     "tela":  {
@@ -122,7 +122,7 @@
                       "segundoValor":  {
                                            "campo":  "tempoact",
                                            "agregacao":  "soma",
-                                           "formato":  "duracao"
+                                           "formato":  "duracaoHM"
                                        },
                       "filtro":  "?ParCli \u003c\u003e 0",
                       "alinhamento":  "center",
@@ -435,7 +435,7 @@
                                       {
                                           "campo":  "tempo",
                                           "agregacao":  "soma",
-                                          "formato":  "duracao",
+                                          "formato":  "duracaoHM",
                                           "titulo":  "Tempo",
                                           "total":  "medida",
                                           "largura":  118,
@@ -468,6 +468,10 @@
                                           "campo":  "linha"
                                       }
                                   ],
+                      "filtroMestre":  true,
+                      "filtroMestreCampos":  [
+                                                 "relnum"
+                                             ],
                       "letra":  12.75,
                       "alturaLinha":  30,
                       "alturaCabecalho":  30,

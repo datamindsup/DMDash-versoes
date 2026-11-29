@@ -57,10 +57,10 @@
                        {
                            "codigo":  "PfAqQfKVw-4tIXOXQ-yveA",
                            "titulo":  "DM BI - Análise Cliente Goformz",
-                           "versao":  "0.26.333.1645",
+                           "versao":  "0.26.333.1700",
                            "ficheiro":  "DM BI - Análise Cliente Goformz_PfAqQfKVw-4tIXOXQ-yveA.json",
-                           "notas":  "Clientes pelo número; Análise Cliente Goformz com os cartões do Looker",
-                           "programa":  "0.26.333.1634",
+                           "notas":  "Análise Cliente Goformz: escolher o relatório todo; tempos sem os segundos",
+                           "programa":  "0.26.333.1653",
                            "ordem":  7
                        }
                    ]
