@@ -1,13 +1,13 @@
 {
     "dashboard":  {
                       "codigo":  "PfAqQfKVw-4tIXOXQ-yveA",
-                      "versao":  "0.26.333.1621",
-                      "programa":  "0.26.333.1603"
+                      "versao":  "0.26.333.1645",
+                      "programa":  "0.26.333.1634"
                   },
     "versao":  1,
     "tela":  {
                  "largura":  1200,
-                 "altura":  510,
+                 "altura":  565,
                  "grelha":  5,
                  "margem":  2,
                  "ajuste":  "janela"
@@ -119,16 +119,24 @@
                                     "formula":  "soma(tempoact) / (maximo(horascontrato) * 3600)",
                                     "formato":  "percentagem"
                                 },
+                      "segundoValor":  {
+                                           "campo":  "tempoact",
+                                           "agregacao":  "soma",
+                                           "formato":  "duracao"
+                                       },
+                      "filtro":  "?ParCli \u003c\u003e 0",
                       "alinhamento":  "center",
                       "alinhamentoTitulo":  "center",
-                      "letraValor":  27,
+                      "letraTitulo":  16,
+                      "tituloNegrito":  true,
+                      "letraValor":  30,
                       "corValor":  "#000000",
                       "vazio":  "",
                       "layout":  {
                                      "x":  0,
                                      "y":  6,
                                      "w":  23,
-                                     "h":  14
+                                     "h":  17
                                  }
                   },
                   {
@@ -140,16 +148,24 @@
                                     "formula":  "contagemDistinta(dataviagem) / maximo(deslocacoescontrato)",
                                     "formato":  "percentagem"
                                 },
+                      "segundoValor":  {
+                                           "campo":  "dataviagem",
+                                           "agregacao":  "contagemDistinta",
+                                           "formato":  "inteiro"
+                                       },
+                      "filtro":  "?ParCli \u003c\u003e 0",
                       "alinhamento":  "center",
                       "alinhamentoTitulo":  "center",
-                      "letraValor":  27,
+                      "letraTitulo":  16,
+                      "tituloNegrito":  true,
+                      "letraValor":  30,
                       "corValor":  "#000000",
                       "vazio":  "",
                       "layout":  {
                                      "x":  23,
                                      "y":  6,
                                      "w":  22,
-                                     "h":  14
+                                     "h":  17
                                  }
                   },
                   {
@@ -170,7 +186,7 @@
                       "transparente":  true,
                       "layout":  {
                                      "x":  0,
-                                     "y":  20,
+                                     "y":  23,
                                      "w":  45,
                                      "h":  6
                                  }
@@ -201,9 +217,9 @@
                       "filtroMestre":  true,
                       "layout":  {
                                      "x":  0,
-                                     "y":  26,
+                                     "y":  29,
                                      "w":  45,
-                                     "h":  76
+                                     "h":  84
                                  }
                   },
                   {
@@ -321,7 +337,7 @@
                                      "x":  46,
                                      "y":  12,
                                      "w":  194,
-                                     "h":  13
+                                     "h":  12
                                  },
                       "grelhaVertical":  false,
                       "setas":  false,
@@ -457,9 +473,9 @@
                       "alturaCabecalho":  30,
                       "layout":  {
                                      "x":  46,
-                                     "y":  25,
+                                     "y":  24,
                                      "w":  194,
-                                     "h":  77
+                                     "h":  89
                                  },
                       "grelhaVertical":  false,
                       "setas":  false,

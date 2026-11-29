@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "0ZxHO4FeYtOCE7uBh4f5rQ",
-                      "versao":  "0.26.333.1609",
-                      "programa":  "0.26.333.1603"
+                      "versao":  "0.26.333.1645",
+                      "programa":  "0.26.333.1634"
                   },
     "versao":  1,
     "tela":  {
@@ -39,7 +39,7 @@
     "fontes":  [
                    {
                        "nome":  "clientes",
-                       "sql":  "-- Fonte \"clientes\" do dashboard DM BI - Clientes (página 6), a partir da vista materializada ltable: um cliente por linha\n-- (os que têm relatórios, sem o código 0), com os dados da ficha. Sem datas: como no Looker, mostra todos.\nSELECT DISTINCT\n    l.\"cab.clinum\"                                        AS clinum,\n    l.\"cab.clinome\"                                       AS cliente,\n    l.\"cli.clitelefone\"                                   AS telefone,\n    l.\"cli.cliemail\"                                      AS email,\n    l.\"cli.clilocalidade\"                                 AS localidade,\n    l.\"cli.clicontratos\"                                  AS contratos,\n    l.\"cli.cliobsaltcontrato\"                             AS obscontrato,   -- Obs\u0026Alt\n    l.\"cli.clinhorascontrato\"                             AS horascontrato,\n    l.\"cli.clindeslocacontrato\"                           AS deslocacoescontrato,\n    l.\"cli.clidatainicontrato\"                            AS iniciocontrato,\n    l.\"cli.clidatafimcontrato\"                            AS fimcontrato\nFROM ltable AS l\nWHERE coalesce(l.\"cab.clinum\"::text, \u0027\u0027) NOT IN (\u0027\u0027, \u00270\u0027)         -- sem os registos com o código 0 (nem sem código)",
+                       "sql":  "-- Fonte \"clientes\" do dashboard DM BI - Clientes (página 6), a partir da vista materializada ltable: um cliente por linha\n-- (os que têm relatórios, sem o código 0), com os dados da ficha. Sem datas: como no Looker, mostra todos.\nSELECT DISTINCT\n    CASE WHEN l.\"cab.clinum\"::text ~ \u0027^[0-9]+$\u0027 THEN l.\"cab.clinum\"::text::bigint END AS clinum,   -- número (ordena 9 antes de 10)\n    l.\"cab.clinome\"                                       AS cliente,\n    l.\"cli.clitelefone\"                                   AS telefone,\n    l.\"cli.cliemail\"                                      AS email,\n    l.\"cli.clilocalidade\"                                 AS localidade,\n    l.\"cli.clicontratos\"                                  AS contratos,\n    l.\"cli.cliobsaltcontrato\"                             AS obscontrato,   -- Obs\u0026Alt\n    l.\"cli.clinhorascontrato\"                             AS horascontrato,\n    l.\"cli.clindeslocacontrato\"                           AS deslocacoescontrato,\n    l.\"cli.clidatainicontrato\"                            AS iniciocontrato,\n    l.\"cli.clidatafimcontrato\"                            AS fimcontrato\nFROM ltable AS l\nWHERE coalesce(l.\"cab.clinum\"::text, \u0027\u0027) NOT IN (\u0027\u0027, \u00270\u0027)         -- sem os registos com o código 0 (nem sem código)",
                        "colunas":  [
                                        "clinum",
                                        "cliente",
@@ -67,7 +67,8 @@
                                           "titulo":  "N",
                                           "largura":  50,
                                           "vazio":  "",
-                                          "alinhamento":  "left"
+                                          "alinhamento":  "left",
+                                          "formato":  "codigo"
                                       },
                                       {
                                           "campo":  "cliente",
@@ -141,8 +142,7 @@
                                       }
                                   ],
                       "ordenar":  {
-                                      "campo":  "clinum",
-                                      "desc":  true
+                                      "campo":  "clinum"
                                   },
                       "letra":  12,
                       "alturaLinha":  40,

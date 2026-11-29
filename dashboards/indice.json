@@ -48,19 +48,19 @@
                        {
                            "codigo":  "0ZxHO4FeYtOCE7uBh4f5rQ",
                            "titulo":  "DM BI - Clientes",
-                           "versao":  "0.26.333.1609",
+                           "versao":  "0.26.333.1645",
                            "ficheiro":  "DM BI - Clientes_0ZxHO4FeYtOCE7uBh4f5rQ.json",
-                           "notas":  "Clientes: rodapé mais baixo, com o n.º de registos à direita",
-                           "programa":  "0.26.333.1603",
+                           "notas":  "Clientes pelo número; Análise Cliente Goformz com os cartões do Looker",
+                           "programa":  "0.26.333.1634",
                            "ordem":  6
                        },
                        {
                            "codigo":  "PfAqQfKVw-4tIXOXQ-yveA",
                            "titulo":  "DM BI - Análise Cliente Goformz",
-                           "versao":  "0.26.333.1621",
+                           "versao":  "0.26.333.1645",
                            "ficheiro":  "DM BI - Análise Cliente Goformz_PfAqQfKVw-4tIXOXQ-yveA.json",
-                           "notas":  "Página 7 Análise Cliente Goformz",
-                           "programa":  "0.26.333.1603",
+                           "notas":  "Clientes pelo número; Análise Cliente Goformz com os cartões do Looker",
+                           "programa":  "0.26.333.1634",
                            "ordem":  7
                        }
                    ]
