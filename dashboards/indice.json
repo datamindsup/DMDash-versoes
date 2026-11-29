@@ -48,9 +48,9 @@
                        {
                            "codigo":  "0ZxHO4FeYtOCE7uBh4f5rQ",
                            "titulo":  "DM BI - Clientes",
-                           "versao":  "0.26.333.1549",
+                           "versao":  "0.26.333.1600",
                            "ficheiro":  "DM BI - Clientes_0ZxHO4FeYtOCE7uBh4f5rQ.json",
-                           "notas":  "Página 6 Clientes; ficha do cliente com C na primeira coluna",
+                           "notas":  "Clientes: sem o código 0 e com o n.º de registos no rodapé",
                            "programa":  "0.26.333.1543",
                            "ordem":  6
                        }
