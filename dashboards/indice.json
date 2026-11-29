@@ -53,6 +53,15 @@
                            "notas":  "Clientes: rodapé mais baixo, com o n.º de registos à direita",
                            "programa":  "0.26.333.1603",
                            "ordem":  6
+                       },
+                       {
+                           "codigo":  "PfAqQfKVw-4tIXOXQ-yveA",
+                           "titulo":  "DM BI - Análise Cliente Goformz",
+                           "versao":  "0.26.333.1621",
+                           "ficheiro":  "DM BI - Análise Cliente Goformz_PfAqQfKVw-4tIXOXQ-yveA.json",
+                           "notas":  "Página 7 Análise Cliente Goformz",
+                           "programa":  "0.26.333.1603",
+                           "ordem":  7
                        }
                    ]
 }
