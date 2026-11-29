@@ -1,0 +1,158 @@
+{
+    "dashboard":  {
+                      "codigo":  "0ZxHO4FeYtOCE7uBh4f5rQ",
+                      "versao":  "0.26.333.1549",
+                      "programa":  "0.26.333.1543"
+                  },
+    "versao":  1,
+    "tela":  {
+                 "largura":  1200,
+                 "altura":  565,
+                 "grelha":  5,
+                 "margem":  2,
+                 "ajuste":  "janela"
+             },
+    "tema":  {
+                 "fundo":  "#E5EBF0",
+                 "blocos":  "#FFFFFF",
+                 "cabecalho":  "#FFFFFF",
+                 "texto":  "#202124",
+                 "borda":  "#E0E0E0",
+                 "sombra":  true,
+                 "raio":  4,
+                 "negrito":  false,
+                 "fonte":  "Roboto"
+             },
+    "titulo":  "DM BI - Clientes",
+    "descricao":  "Página 6 do relatório DM BI do Looker Studio (convertida à mão). Fonte: vista materializada ltable.",
+    "exportar":  false,
+    "filtrosAtivos":  "blocos",
+    "alinharParametros":  555,
+    "parametros":  [
+                       {
+                           "nome":  "Filtro1",
+                           "titulo":  "Filtro",
+                           "tipo":  "texto",
+                           "valor":  ""
+                       }
+                   ],
+    "fontes":  [
+                   {
+                       "nome":  "clientes",
+                       "sql":  "-- Fonte \"clientes\" do dashboard DM BI - Clientes (página 6), a partir da vista materializada ltable: um cliente por linha\n-- (os que têm relatórios), com os dados da ficha. Sem datas: como no Looker, mostra todos.\n-- A CONFIRMAR: \"cli.cliemail\" e \"cli.clilocalidade\" (o email e a localidade) seguem o nome dos outros campos cli.*,\n-- mas ainda não foram vistos na base de dados.\nSELECT DISTINCT\n    l.\"cab.clinum\"                                        AS clinum,\n    l.\"cab.clinome\"                                       AS cliente,\n    l.\"cli.clitelefone\"                                   AS telefone,\n    l.\"cli.cliemail\"                                      AS email,\n    l.\"cli.clilocalidade\"                                 AS localidade,\n    l.\"cli.clicontratos\"                                  AS contratos,\n    l.\"cli.cliobsaltcontrato\"                             AS obscontrato,   -- Obs\u0026Alt\n    l.\"cli.clinhorascontrato\"                             AS horascontrato,\n    l.\"cli.clindeslocacontrato\"                           AS deslocacoescontrato,\n    l.\"cli.clidatainicontrato\"                            AS iniciocontrato,\n    l.\"cli.clidatafimcontrato\"                            AS fimcontrato\nFROM ltable AS l",
+                       "colunas":  [
+                                       "clinum",
+                                       "cliente",
+                                       "telefone",
+                                       "email",
+                                       "localidade",
+                                       "contratos",
+                                       "obscontrato",
+                                       "horascontrato",
+                                       "deslocacoescontrato",
+                                       "iniciocontrato",
+                                       "fimcontrato"
+                                   ],
+                       "filtro":  "Contains(Lower(Concat([clinum], [cliente], [telefone], [email], [localidade], [contratos], [obscontrato])), Lower(?Filtro1))"
+                   }
+               ],
+    "itens":  [
+                  {
+                      "id":  "tClientes",
+                      "tipo":  "tabela",
+                      "fonte":  "clientes",
+                      "colunas":  [
+                                      {
+                                          "campo":  "clinum",
+                                          "titulo":  "N",
+                                          "largura":  50,
+                                          "vazio":  "",
+                                          "alinhamento":  "left"
+                                      },
+                                      {
+                                          "campo":  "cliente",
+                                          "titulo":  "Nome",
+                                          "largura":  188,
+                                          "vazio":  ""
+                                      },
+                                      {
+                                          "campo":  "telefone",
+                                          "titulo":  "Telefone",
+                                          "largura":  93,
+                                          "vazio":  ""
+                                      },
+                                      {
+                                          "campo":  "email",
+                                          "titulo":  "Email",
+                                          "largura":  111,
+                                          "vazio":  ""
+                                      },
+                                      {
+                                          "campo":  "localidade",
+                                          "titulo":  "Localidade",
+                                          "largura":  124,
+                                          "vazio":  ""
+                                      },
+                                      {
+                                          "campo":  "contratos",
+                                          "titulo":  "Contratos",
+                                          "largura":  284,
+                                          "vazio":  ""
+                                      },
+                                      {
+                                          "campo":  "obscontrato",
+                                          "titulo":  "Obs\u0026Alt",
+                                          "largura":  180,
+                                          "vazio":  ""
+                                      },
+                                      {
+                                          "campo":  "horascontrato",
+                                          "titulo":  "Horas",
+                                          "largura":  66,
+                                          "vazio":  "",
+                                          "alinhamento":  "left"
+                                      },
+                                      {
+                                          "campo":  "deslocacoescontrato",
+                                          "titulo":  "Desl",
+                                          "largura":  56,
+                                          "vazio":  "",
+                                          "alinhamento":  "left"
+                                      },
+                                      {
+                                          "campo":  "iniciocontrato",
+                                          "titulo":  "Data Inicio",
+                                          "largura":  96,
+                                          "vazio":  ""
+                                      },
+                                      {
+                                          "campo":  "fimcontrato",
+                                          "titulo":  "Data Fim",
+                                          "largura":  87,
+                                          "vazio":  ""
+                                      }
+                                  ],
+                      "ordenar":  {
+                                      "campo":  "clinum",
+                                      "desc":  true
+                                  },
+                      "totais":  false,
+                      "letra":  12,
+                      "alturaLinha":  40,
+                      "alturaCabecalho":  32,
+                      "corCabecalho":  "#BBDEFB",
+                      "cabecalhoNegrito":  true,
+                      "grelhaVertical":  false,
+                      "setas":  false,
+                      "barras":  false,
+                      "margemCelulas":  7,
+                      "quebrarTexto":  true,
+                      "layout":  {
+                                     "x":  0,
+                                     "y":  0,
+                                     "w":  240,
+                                     "h":  113
+                                 }
+                  }
+              ]
+}
