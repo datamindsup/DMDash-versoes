@@ -71,6 +71,15 @@
                            "notas":  "Análise de Contratos: ordenada pelo nome do cliente, Filtro geral como nas outras páginas e barra de deslocamento vertical.",
                            "programa":  "0.26.333.1825",
                            "ordem":  8
+                       },
+                       {
+                           "codigo":  "yDdrkfENPzKYUnhTWnnZWg",
+                           "titulo":  "DM BI - Análise Cliente/Ano",
+                           "versao":  "0.26.333.2250",
+                           "ficheiro":  "DM BI - Análise ClienteAno_yDdrkfENPzKYUnhTWnnZWg.json",
+                           "notas":  "Nova página: DM BI - Análise Cliente/Ano (tempo de cada cliente por ano, com mapa de calor).",
+                           "programa":  "0.26.333.2133",
+                           "ordem":  9
                        }
                    ]
 }
