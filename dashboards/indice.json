@@ -57,11 +57,20 @@
                        {
                            "codigo":  "PfAqQfKVw-4tIXOXQ-yveA",
                            "titulo":  "DM BI - Análise Cliente Goformz",
-                           "versao":  "0.26.333.1710",
+                           "versao":  "0.26.333.1819",
                            "ficheiro":  "DM BI - Análise Cliente Goformz_PfAqQfKVw-4tIXOXQ-yveA.json",
-                           "notas":  "Análise Cliente Goformz: fichas pelo mesmo cliente",
-                           "programa":  "0.26.333.1705",
+                           "notas":  "Página 8 Análise de Contratos; Análise Cliente Goformz vazia com Cliente Nº 0",
+                           "programa":  "0.26.333.1717",
                            "ordem":  7
+                       },
+                       {
+                           "codigo":  "IRYUmGvxU5QVPYvwBvOQ4w",
+                           "titulo":  "DM BI - Análise de Contratos",
+                           "versao":  "0.26.333.1819",
+                           "ficheiro":  "DM BI - Análise de Contratos_IRYUmGvxU5QVPYvwBvOQ4w.json",
+                           "notas":  "Página 8 Análise de Contratos; Análise Cliente Goformz vazia com Cliente Nº 0",
+                           "programa":  "0.26.333.1717",
+                           "ordem":  8
                        }
                    ]
 }
