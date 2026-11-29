@@ -84,10 +84,10 @@
                        {
                            "codigo":  "KBprviHVeRxhShTM9e9rzw",
                            "titulo":  "DM BI - Análise Cliente/Técnico",
-                           "versao":  "0.26.333.2305",
+                           "versao":  "0.26.333.2325",
                            "ficheiro":  "DM BI - Análise ClienteTécnico_KBprviHVeRxhShTM9e9rzw.json",
-                           "notas":  "Nova página: DM BI - Análise Cliente/Técnico. Análise Cliente/Ano mais compacta, com os totais sempre à vista.",
-                           "programa":  "0.26.333.2258",
+                           "notas":  "Análise Cliente/Técnico: clicar num cliente, técnico, célula ou total filtra o resto; colunas alinhadas e listas ao centro.",
+                           "programa":  "0.26.333.2315",
                            "ordem":  10
                        }
                    ]

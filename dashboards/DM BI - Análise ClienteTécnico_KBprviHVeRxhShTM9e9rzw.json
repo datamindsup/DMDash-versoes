@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "KBprviHVeRxhShTM9e9rzw",
-                      "versao":  "0.26.333.2305",
-                      "programa":  "0.26.333.2258"
+                      "versao":  "0.26.333.2325",
+                      "programa":  "0.26.333.2315"
                   },
     "versao":  1,
     "tela":  {
@@ -89,7 +89,7 @@
                       "letra":  12.75,
                       "transparente":  true,
                       "layout":  {
-                                     "x":  96,
+                                     "x":  72,
                                      "y":  0,
                                      "w":  48,
                                      "h":  6
@@ -112,7 +112,7 @@
                       "letra":  12.75,
                       "transparente":  true,
                       "layout":  {
-                                     "x":  144,
+                                     "x":  120,
                                      "y":  0,
                                      "w":  48,
                                      "h":  6
@@ -131,7 +131,8 @@
                                      {
                                          "campo":  "clinum",
                                          "titulo":  "Num",
-                                         "formato":  "codigo"
+                                         "formato":  "codigo",
+                                         "largura":  50
                                      }
                                  ],
                       "colunas":  [
@@ -151,6 +152,7 @@
                       "rotuloTotal":  "Total global",
                       "letra":  13,
                       "alturaLinha":  30.6,
+                      "filtroMestre":  true,
                       "layout":  {
                                      "x":  0,
                                      "y":  6,
@@ -167,7 +169,7 @@
                                      {
                                          "campo":  "tecnico",
                                          "titulo":  "Nome do Técnico",
-                                         "largura":  330
+                                         "largura":  400
                                      }
                                  ],
                       "colunas":  [
@@ -187,6 +189,7 @@
                       "rotuloTotal":  "Total global",
                       "letra":  13,
                       "alturaLinha":  30.6,
+                      "filtroMestre":  true,
                       "layout":  {
                                      "x":  0,
                                      "y":  60,
