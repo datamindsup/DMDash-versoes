@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "0ZxHO4FeYtOCE7uBh4f5rQ",
-                      "versao":  "0.26.333.1600",
-                      "programa":  "0.26.333.1543"
+                      "versao":  "0.26.333.1609",
+                      "programa":  "0.26.333.1603"
                   },
     "versao":  1,
     "tela":  {
@@ -73,8 +73,7 @@
                                           "campo":  "cliente",
                                           "titulo":  "Nome",
                                           "largura":  188,
-                                          "vazio":  "",
-                                          "rotuloTotal":  "**Registos** {Registos}"
+                                          "vazio":  ""
                                       },
                                       {
                                           "campo":  "telefone",
@@ -130,7 +129,9 @@
                                           "campo":  "fimcontrato",
                                           "titulo":  "Data Fim",
                                           "largura":  87,
-                                          "vazio":  ""
+                                          "vazio":  "",
+                                          "rotuloTotal":  "**Registos** {Registos}",
+                                          "alinhamentoTotal":  "right"
                                       },
                                       {
                                           "agregacao":  "contagem",
@@ -146,6 +147,7 @@
                       "letra":  12,
                       "alturaLinha":  40,
                       "alturaCabecalho":  32,
+                      "alturaRodape":  30,
                       "corCabecalho":  "#BBDEFB",
                       "cabecalhoNegrito":  true,
                       "grelhaVertical":  false,

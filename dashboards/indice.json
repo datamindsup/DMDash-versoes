@@ -48,10 +48,10 @@
                        {
                            "codigo":  "0ZxHO4FeYtOCE7uBh4f5rQ",
                            "titulo":  "DM BI - Clientes",
-                           "versao":  "0.26.333.1600",
+                           "versao":  "0.26.333.1609",
                            "ficheiro":  "DM BI - Clientes_0ZxHO4FeYtOCE7uBh4f5rQ.json",
-                           "notas":  "Clientes: sem o código 0 e com o n.º de registos no rodapé",
-                           "programa":  "0.26.333.1543",
+                           "notas":  "Clientes: rodapé mais baixo, com o n.º de registos à direita",
+                           "programa":  "0.26.333.1603",
                            "ordem":  6
                        }
                    ]
