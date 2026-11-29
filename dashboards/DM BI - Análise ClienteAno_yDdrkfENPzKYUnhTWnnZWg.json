@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "yDdrkfENPzKYUnhTWnnZWg",
-                      "versao":  "0.26.333.2250",
-                      "programa":  "0.26.333.2133"
+                      "versao":  "0.26.333.2305",
+                      "programa":  "0.26.333.2258"
                   },
     "versao":  1,
     "tela":  {
@@ -142,9 +142,9 @@
                                      "ate":  "#8F9DD8"
                                  },
                       "vazio":  "",
-                      "larguraColunas":  96,
+                      "larguraColunas":  64,
                       "letra":  13,
-                      "alturaLinha":  34,
+                      "alturaLinha":  30.6,
                       "layout":  {
                                      "x":  0,
                                      "y":  6,
