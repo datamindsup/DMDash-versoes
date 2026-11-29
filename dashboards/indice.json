@@ -66,10 +66,10 @@
                        {
                            "codigo":  "IRYUmGvxU5QVPYvwBvOQ4w",
                            "titulo":  "DM BI - Análise de Contratos",
-                           "versao":  "0.26.333.1819",
+                           "versao":  "0.26.333.1950",
                            "ficheiro":  "DM BI - Análise de Contratos_IRYUmGvxU5QVPYvwBvOQ4w.json",
-                           "notas":  "Página 8 Análise de Contratos; Análise Cliente Goformz vazia com Cliente Nº 0",
-                           "programa":  "0.26.333.1717",
+                           "notas":  "Análise de Contratos: ordenada pelo nome do cliente, Filtro geral como nas outras páginas e barra de deslocamento vertical.",
+                           "programa":  "0.26.333.1825",
                            "ordem":  8
                        }
                    ]

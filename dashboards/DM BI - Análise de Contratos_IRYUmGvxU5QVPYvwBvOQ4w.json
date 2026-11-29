@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "IRYUmGvxU5QVPYvwBvOQ4w",
-                      "versao":  "0.26.333.1819",
-                      "programa":  "0.26.333.1717"
+                      "versao":  "0.26.333.1950",
+                      "programa":  "0.26.333.1825"
                   },
     "versao":  1,
     "tela":  {
@@ -41,7 +41,7 @@
     "parametros":  [
                        {
                            "nome":  "Filtro1",
-                           "titulo":  "Filtro Nome",
+                           "titulo":  "Filtro",
                            "tipo":  "texto",
                            "valor":  ""
                        },
@@ -71,7 +71,7 @@
                                        "tempoact",
                                        "tempoate"
                                    ],
-                       "filtro":  "Contains(Lower([cliente]), Lower(?Filtro1))"
+                       "filtro":  "Contains(Lower(Concat([clinum], [cliente], [contratos], [obscontrato], [iniciocontrato], [fimcontrato])), Lower(?Filtro1))"
                    }
                ],
     "itens":  [
@@ -167,15 +167,9 @@
                                           "zeroVazio":  true
                                       }
                                   ],
-                      "ordenar":  [
-                                      {
-                                          "campo":  "% ACT",
-                                          "desc":  true
-                                      },
-                                      {
-                                          "campo":  "cliente"
-                                      }
-                                  ],
+                      "ordenar":  {
+                                      "campo":  "cliente"
+                                  },
                       "totais":  false,
                       "coresLinha":  {
                                          "coluna":  "% ACT",
@@ -209,7 +203,6 @@
                       "quebrarTexto":  true,
                       "grelhaVertical":  true,
                       "setas":  false,
-                      "barras":  false,
                       "margemCelulas":  7,
                       "layout":  {
                                      "x":  0,
