@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "KBprviHVeRxhShTM9e9rzw",
-                      "versao":  "0.26.334.1536",
-                      "programa":  "0.26.334.1522"
+                      "versao":  "0.26.334.1654",
+                      "programa":  "0.26.334.1648"
                   },
     "versao":  1,
     "tela":  {
@@ -159,8 +159,7 @@
                                      "y":  6,
                                      "w":  240,
                                      "h":  54
-                                 },
-                      "rotuloColunas":  "Tipo / Tempo"
+                                 }
                   },
                   {
                       "id":  "pTecnicos",
