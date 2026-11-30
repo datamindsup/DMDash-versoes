@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "KBprviHVeRxhShTM9e9rzw",
-                      "versao":  "0.26.333.2325",
-                      "programa":  "0.26.333.2315"
+                      "versao":  "0.26.334.1536",
+                      "programa":  "0.26.334.1522"
                   },
     "versao":  1,
     "tela":  {
@@ -150,6 +150,7 @@
                                  },
                       "vazio":  "-",
                       "rotuloTotal":  "Total global",
+                      "cabecalhoNegrito":  true,
                       "letra":  13,
                       "alturaLinha":  30.6,
                       "filtroMestre":  true,
@@ -187,6 +188,7 @@
                                  },
                       "vazio":  "-",
                       "rotuloTotal":  "Total global",
+                      "cabecalhoNegrito":  true,
                       "letra":  13,
                       "alturaLinha":  30.6,
                       "filtroMestre":  true,

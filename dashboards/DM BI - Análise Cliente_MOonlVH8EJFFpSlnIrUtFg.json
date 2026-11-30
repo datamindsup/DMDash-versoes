@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "MOonlVH8EJFFpSlnIrUtFg",
-                      "versao":  "0.26.333.1549",
-                      "programa":  "0.26.333.1543"
+                      "versao":  "0.26.334.1536",
+                      "programa":  "0.26.334.1522"
                   },
     "versao":  1,
     "tela":  {
@@ -281,6 +281,7 @@
                       "grelhaVertical":  false,
                       "setas":  false,
                       "barras":  false,
+                      "cabecalhoNegrito":  true,
                       "margemCelulas":  7
                   },
                   {
@@ -466,6 +467,7 @@
                       "grelhaVertical":  false,
                       "setas":  false,
                       "barras":  false,
+                      "cabecalhoNegrito":  true,
                       "margemCelulas":  7
                   }
               ]

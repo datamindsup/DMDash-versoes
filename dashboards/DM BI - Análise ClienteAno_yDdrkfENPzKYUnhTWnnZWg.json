@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "yDdrkfENPzKYUnhTWnnZWg",
-                      "versao":  "0.26.333.2305",
-                      "programa":  "0.26.333.2258"
+                      "versao":  "0.26.334.1536",
+                      "programa":  "0.26.334.1522"
                   },
     "versao":  1,
     "tela":  {
@@ -106,7 +106,7 @@
                                      {
                                          "campo":  "cliente",
                                          "titulo":  "Cliente Nome",
-                                         "largura":  330
+                                         "largura":  270
                                      },
                                      {
                                          "campo":  "clinum",
@@ -142,6 +142,8 @@
                                      "ate":  "#8F9DD8"
                                  },
                       "vazio":  "",
+                      "cabecalhoNegrito":  true,
+                      "margemCelulas":  6,
                       "larguraColunas":  64,
                       "letra":  13,
                       "alturaLinha":  30.6,

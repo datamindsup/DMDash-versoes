@@ -12,10 +12,10 @@
                        {
                            "codigo":  "vVB9rfHLuvGX4nSLpBkMuA",
                            "titulo":  "DM BI - Indicadores Técnico",
-                           "versao":  "0.26.329.1455",
+                           "versao":  "0.26.334.1536",
                            "ficheiro":  "DM BI - Indicadores Técnico_vVB9rfHLuvGX4nSLpBkMuA.json",
-                           "notas":  "Datas e Filtro da barra alinhados com a tabela dos relatórios.",
-                           "programa":  "0.26.329.1245",
+                           "notas":  "Cabeçalhos das tabelas a negrito; cartões da Análise Cliente Goformz mais pequenos; Análise Cliente/Ano mais estreita; Clientes a partir da tabela clientes.",
+                           "programa":  "0.26.334.1522",
                            "ordem":  2
                        },
                        {
@@ -39,28 +39,28 @@
                        {
                            "codigo":  "MOonlVH8EJFFpSlnIrUtFg",
                            "titulo":  "DM BI - Análise Cliente",
-                           "versao":  "0.26.333.1549",
+                           "versao":  "0.26.334.1536",
                            "ficheiro":  "DM BI - Análise Cliente_MOonlVH8EJFFpSlnIrUtFg.json",
-                           "notas":  "Página 6 Clientes; ficha do cliente com C na primeira coluna",
-                           "programa":  "0.26.333.1543",
+                           "notas":  "Cabeçalhos das tabelas a negrito; cartões da Análise Cliente Goformz mais pequenos; Análise Cliente/Ano mais estreita; Clientes a partir da tabela clientes.",
+                           "programa":  "0.26.334.1522",
                            "ordem":  5
                        },
                        {
                            "codigo":  "0ZxHO4FeYtOCE7uBh4f5rQ",
                            "titulo":  "DM BI - Clientes",
-                           "versao":  "0.26.333.1645",
+                           "versao":  "0.26.334.1536",
                            "ficheiro":  "DM BI - Clientes_0ZxHO4FeYtOCE7uBh4f5rQ.json",
-                           "notas":  "Clientes pelo número; Análise Cliente Goformz com os cartões do Looker",
-                           "programa":  "0.26.333.1634",
+                           "notas":  "Cabeçalhos das tabelas a negrito; cartões da Análise Cliente Goformz mais pequenos; Análise Cliente/Ano mais estreita; Clientes a partir da tabela clientes.",
+                           "programa":  "0.26.334.1522",
                            "ordem":  6
                        },
                        {
                            "codigo":  "PfAqQfKVw-4tIXOXQ-yveA",
                            "titulo":  "DM BI - Análise Cliente Goformz",
-                           "versao":  "0.26.333.1819",
+                           "versao":  "0.26.334.1536",
                            "ficheiro":  "DM BI - Análise Cliente Goformz_PfAqQfKVw-4tIXOXQ-yveA.json",
-                           "notas":  "Página 8 Análise de Contratos; Análise Cliente Goformz vazia com Cliente Nº 0",
-                           "programa":  "0.26.333.1717",
+                           "notas":  "Cabeçalhos das tabelas a negrito; cartões da Análise Cliente Goformz mais pequenos; Análise Cliente/Ano mais estreita; Clientes a partir da tabela clientes.",
+                           "programa":  "0.26.334.1522",
                            "ordem":  7
                        },
                        {
@@ -75,19 +75,19 @@
                        {
                            "codigo":  "yDdrkfENPzKYUnhTWnnZWg",
                            "titulo":  "DM BI - Análise Cliente/Ano",
-                           "versao":  "0.26.333.2305",
+                           "versao":  "0.26.334.1536",
                            "ficheiro":  "DM BI - Análise ClienteAno_yDdrkfENPzKYUnhTWnnZWg.json",
-                           "notas":  "Nova página: DM BI - Análise Cliente/Técnico. Análise Cliente/Ano mais compacta, com os totais sempre à vista.",
-                           "programa":  "0.26.333.2258",
+                           "notas":  "Cabeçalhos das tabelas a negrito; cartões da Análise Cliente Goformz mais pequenos; Análise Cliente/Ano mais estreita; Clientes a partir da tabela clientes.",
+                           "programa":  "0.26.334.1522",
                            "ordem":  9
                        },
                        {
                            "codigo":  "KBprviHVeRxhShTM9e9rzw",
                            "titulo":  "DM BI - Análise Cliente/Técnico",
-                           "versao":  "0.26.333.2325",
+                           "versao":  "0.26.334.1536",
                            "ficheiro":  "DM BI - Análise ClienteTécnico_KBprviHVeRxhShTM9e9rzw.json",
-                           "notas":  "Análise Cliente/Técnico: clicar num cliente, técnico, célula ou total filtra o resto; colunas alinhadas e listas ao centro.",
-                           "programa":  "0.26.333.2315",
+                           "notas":  "Cabeçalhos das tabelas a negrito; cartões da Análise Cliente Goformz mais pequenos; Análise Cliente/Ano mais estreita; Clientes a partir da tabela clientes.",
+                           "programa":  "0.26.334.1522",
                            "ordem":  10
                        }
                    ]

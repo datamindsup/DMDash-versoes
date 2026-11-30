@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "PfAqQfKVw-4tIXOXQ-yveA",
-                      "versao":  "0.26.333.1819",
-                      "programa":  "0.26.333.1717"
+                      "versao":  "0.26.334.1536",
+                      "programa":  "0.26.334.1522"
                   },
     "versao":  1,
     "tela":  {
@@ -128,9 +128,9 @@
                       "filtro":  "?ParCli \u003c\u003e 0",
                       "alinhamento":  "center",
                       "alinhamentoTitulo":  "center",
-                      "letraTitulo":  16,
+                      "letraTitulo":  14,
                       "tituloNegrito":  true,
-                      "letraValor":  30,
+                      "letraValor":  26,
                       "corValor":  "#000000",
                       "vazio":  "",
                       "layout":  {
@@ -157,9 +157,9 @@
                       "filtro":  "?ParCli \u003c\u003e 0",
                       "alinhamento":  "center",
                       "alinhamentoTitulo":  "center",
-                      "letraTitulo":  16,
+                      "letraTitulo":  14,
                       "tituloNegrito":  true,
-                      "letraValor":  30,
+                      "letraValor":  26,
                       "corValor":  "#000000",
                       "vazio":  "",
                       "layout":  {
@@ -507,6 +507,7 @@
                       "grelhaVertical":  false,
                       "setas":  false,
                       "barras":  false,
+                      "cabecalhoNegrito":  true,
                       "margemCelulas":  7
                   }
               ]
