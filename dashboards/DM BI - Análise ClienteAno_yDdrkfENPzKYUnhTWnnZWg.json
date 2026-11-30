@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "yDdrkfENPzKYUnhTWnnZWg",
-                      "versao":  "0.26.334.1536",
-                      "programa":  "0.26.334.1522"
+                      "versao":  "0.26.334.1558",
+                      "programa":  "0.26.334.1546"
                   },
     "versao":  1,
     "tela":  {
@@ -136,7 +136,8 @@
                                     "formato":  "duracaoHM",
                                     "titulo":  "Tempo"
                                 },
-                      "rotuloColunas":  "Ano / Tempo",
+                      "tituloColunaTotal":  "Tempo Total",
+                      "ordenavel":  true,
                       "escala":  {
                                      "de":  "#F3F5FB",
                                      "ate":  "#8F9DD8"
