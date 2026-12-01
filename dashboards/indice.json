@@ -84,10 +84,10 @@
                        {
                            "codigo":  "KBprviHVeRxhShTM9e9rzw",
                            "titulo":  "DM BI - Análise Cliente/Técnico",
-                           "versao":  "0.26.334.1654",
+                           "versao":  "0.26.335.1659",
                            "ficheiro":  "DM BI - Análise ClienteTécnico_KBprviHVeRxhShTM9e9rzw.json",
-                           "notas":  "Análise Cliente/Técnico: sem o Tipo / Tempo por cima da última coluna.",
-                           "programa":  "0.26.334.1648",
+                           "notas":  "Análise Cliente/Técnico: últimos 28 dias até ontem (no dia 1 do mês ficava vazio).",
+                           "programa":  "0.26.335.1653",
                            "ordem":  10
                        }
                    ]

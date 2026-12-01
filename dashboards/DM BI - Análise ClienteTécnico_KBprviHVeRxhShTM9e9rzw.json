@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "KBprviHVeRxhShTM9e9rzw",
-                      "versao":  "0.26.334.1654",
-                      "programa":  "0.26.334.1648"
+                      "versao":  "0.26.335.1659",
+                      "programa":  "0.26.335.1653"
                   },
     "versao":  1,
     "tela":  {
@@ -30,8 +30,8 @@
     "alinharParametros":  555,
     "periodo":  {
                     "desde":  {
-                                  "unidade":  "meses",
-                                  "valor":  0
+                                  "unidade":  "dias",
+                                  "valor":  -28
                               },
                     "ate":  {
                                 "unidade":  "dias",
