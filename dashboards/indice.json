@@ -3,46 +3,46 @@
                        {
                            "codigo":  "QMLR-mfEIHksZl7n0UU_og",
                            "titulo":  "DM BI - Relatórios",
-                           "versao":  "0.26.333.1549",
+                           "versao":  "0.26.336.1154",
                            "ficheiro":  "DM BI - Relatórios_QMLR-mfEIHksZl7n0UU_og.json",
-                           "notas":  "Página 6 Clientes; ficha do cliente com C na primeira coluna",
-                           "programa":  "0.26.333.1543",
+                           "notas":  "Dif (dias até ao fecho) calculado como no Looker (divisão inteira por 7).",
+                           "programa":  "0.26.335.1653",
                            "ordem":  1
                        },
                        {
                            "codigo":  "vVB9rfHLuvGX4nSLpBkMuA",
                            "titulo":  "DM BI - Indicadores Técnico",
-                           "versao":  "0.26.334.1536",
+                           "versao":  "0.26.336.1154",
                            "ficheiro":  "DM BI - Indicadores Técnico_vVB9rfHLuvGX4nSLpBkMuA.json",
-                           "notas":  "Cabeçalhos das tabelas a negrito; cartões da Análise Cliente Goformz mais pequenos; Análise Cliente/Ano mais estreita; Clientes a partir da tabela clientes.",
-                           "programa":  "0.26.334.1522",
+                           "notas":  "Dif (dias até ao fecho) calculado como no Looker (divisão inteira por 7).",
+                           "programa":  "0.26.335.1653",
                            "ordem":  2
                        },
                        {
                            "codigo":  "ZVQI4uU4FykH9N321GHMCg",
                            "titulo":  "DM BI - Gráficos Técnico",
-                           "versao":  "0.26.332.1650",
+                           "versao":  "0.26.336.1154",
                            "ficheiro":  "DM BI - Gráficos Técnico_ZVQI4uU4FykH9N321GHMCg.json",
-                           "notas":  "Gráficos Técnico sem o Filtro de texto; nova página Gráficos Ano (tempo por ano em cada tipo de intervenção).",
-                           "programa":  "0.26.332.1634",
+                           "notas":  "Dif (dias até ao fecho) calculado como no Looker (divisão inteira por 7).",
+                           "programa":  "0.26.335.1653",
                            "ordem":  3
                        },
                        {
                            "codigo":  "PTI3M6z3tmWY1ftDZEpQBw",
                            "titulo":  "DM BI - Gráficos Ano",
-                           "versao":  "0.26.332.1650",
+                           "versao":  "0.26.336.1154",
                            "ficheiro":  "DM BI - Gráficos Ano_PTI3M6z3tmWY1ftDZEpQBw.json",
-                           "notas":  "Gráficos Técnico sem o Filtro de texto; nova página Gráficos Ano (tempo por ano em cada tipo de intervenção).",
-                           "programa":  "0.26.332.1634",
+                           "notas":  "Dif (dias até ao fecho) calculado como no Looker (divisão inteira por 7).",
+                           "programa":  "0.26.335.1653",
                            "ordem":  4
                        },
                        {
                            "codigo":  "MOonlVH8EJFFpSlnIrUtFg",
                            "titulo":  "DM BI - Análise Cliente",
-                           "versao":  "0.26.334.1536",
+                           "versao":  "0.26.336.1154",
                            "ficheiro":  "DM BI - Análise Cliente_MOonlVH8EJFFpSlnIrUtFg.json",
-                           "notas":  "Cabeçalhos das tabelas a negrito; cartões da Análise Cliente Goformz mais pequenos; Análise Cliente/Ano mais estreita; Clientes a partir da tabela clientes.",
-                           "programa":  "0.26.334.1522",
+                           "notas":  "Dif (dias até ao fecho) calculado como no Looker (divisão inteira por 7).",
+                           "programa":  "0.26.335.1653",
                            "ordem":  5
                        },
                        {
@@ -57,36 +57,36 @@
                        {
                            "codigo":  "PfAqQfKVw-4tIXOXQ-yveA",
                            "titulo":  "DM BI - Análise Cliente Goformz",
-                           "versao":  "0.26.334.1536",
+                           "versao":  "0.26.336.1154",
                            "ficheiro":  "DM BI - Análise Cliente Goformz_PfAqQfKVw-4tIXOXQ-yveA.json",
-                           "notas":  "Cabeçalhos das tabelas a negrito; cartões da Análise Cliente Goformz mais pequenos; Análise Cliente/Ano mais estreita; Clientes a partir da tabela clientes.",
-                           "programa":  "0.26.334.1522",
+                           "notas":  "Dif (dias até ao fecho) calculado como no Looker (divisão inteira por 7).",
+                           "programa":  "0.26.335.1653",
                            "ordem":  7
                        },
                        {
                            "codigo":  "IRYUmGvxU5QVPYvwBvOQ4w",
                            "titulo":  "DM BI - Análise de Contratos",
-                           "versao":  "0.26.333.1950",
+                           "versao":  "0.26.336.1154",
                            "ficheiro":  "DM BI - Análise de Contratos_IRYUmGvxU5QVPYvwBvOQ4w.json",
-                           "notas":  "Análise de Contratos: ordenada pelo nome do cliente, Filtro geral como nas outras páginas e barra de deslocamento vertical.",
-                           "programa":  "0.26.333.1825",
+                           "notas":  "Dif (dias até ao fecho) calculado como no Looker (divisão inteira por 7).",
+                           "programa":  "0.26.335.1653",
                            "ordem":  8
                        },
                        {
                            "codigo":  "yDdrkfENPzKYUnhTWnnZWg",
                            "titulo":  "DM BI - Análise Cliente/Ano",
-                           "versao":  "0.26.334.1558",
+                           "versao":  "0.26.336.1154",
                            "ficheiro":  "DM BI - Análise ClienteAno_yDdrkfENPzKYUnhTWnnZWg.json",
-                           "notas":  "Análise Cliente/Ano: coluna Tempo Total e colunas ordenáveis (clicar no título).",
-                           "programa":  "0.26.334.1546",
+                           "notas":  "Dif (dias até ao fecho) calculado como no Looker (divisão inteira por 7).",
+                           "programa":  "0.26.335.1653",
                            "ordem":  9
                        },
                        {
                            "codigo":  "KBprviHVeRxhShTM9e9rzw",
                            "titulo":  "DM BI - Análise Cliente/Técnico",
-                           "versao":  "0.26.335.1659",
+                           "versao":  "0.26.336.1154",
                            "ficheiro":  "DM BI - Análise ClienteTécnico_KBprviHVeRxhShTM9e9rzw.json",
-                           "notas":  "Análise Cliente/Técnico: últimos 28 dias até ontem (no dia 1 do mês ficava vazio).",
+                           "notas":  "Dif (dias até ao fecho) calculado como no Looker (divisão inteira por 7).",
                            "programa":  "0.26.335.1653",
                            "ordem":  10
                        }
