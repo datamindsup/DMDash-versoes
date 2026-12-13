@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "PfAqQfKVw-4tIXOXQ-yveA",
-                      "versao":  "0.26.336.1154",
-                      "programa":  "0.26.335.1653"
+                      "versao":  "0.26.347.1928",
+                      "programa":  "0.26.347.1815"
                   },
     "versao":  1,
     "tela":  {
@@ -267,6 +267,7 @@
                       "totais":  false,
                       "cabecalhoNegrito":  true,
                       "corCabecalho":  "#B2EBF2",
+                      "ordenavel":  false,
                       "letra":  12.75,
                       "alturaLinha":  30,
                       "alturaCabecalho":  24,
@@ -351,6 +352,7 @@
                       "totais":  false,
                       "cabecalhoNegrito":  true,
                       "corCabecalho":  "#B2EBF2",
+                      "ordenavel":  false,
                       "letra":  12.75,
                       "alturaLinha":  30,
                       "alturaCabecalho":  24,

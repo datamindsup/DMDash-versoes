@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "IRYUmGvxU5QVPYvwBvOQ4w",
-                      "versao":  "0.26.336.1154",
-                      "programa":  "0.26.335.1653"
+                      "versao":  "0.26.347.1928",
+                      "programa":  "0.26.347.1815"
                   },
     "versao":  1,
     "tela":  {
@@ -92,7 +92,8 @@
                                           "largura":  50,
                                           "vazio":  "",
                                           "alinhamento":  "left",
-                                          "formato":  "codigo"
+                                          "formato":  "codigo",
+                                          "ligacao":  "dashboard:PfAqQfKVw-4tIXOXQ-yveA?ParCli={clinum}"
                                       },
                                       {
                                           "campo":  "contratos",

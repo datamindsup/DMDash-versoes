@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "0ZxHO4FeYtOCE7uBh4f5rQ",
-                      "versao":  "0.26.334.1536",
-                      "programa":  "0.26.334.1522"
+                      "versao":  "0.26.347.1928",
+                      "programa":  "0.26.347.1815"
                   },
     "versao":  1,
     "tela":  {
@@ -68,7 +68,8 @@
                                           "largura":  50,
                                           "vazio":  "",
                                           "alinhamento":  "left",
-                                          "formato":  "codigo"
+                                          "formato":  "codigo",
+                                          "ligacao":  "dashboard:PfAqQfKVw-4tIXOXQ-yveA?ParCli={clinum}"
                                       },
                                       {
                                           "campo":  "cliente",

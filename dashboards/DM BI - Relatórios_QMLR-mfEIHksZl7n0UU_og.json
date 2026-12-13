@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "QMLR-mfEIHksZl7n0UU_og",
-                      "versao":  "0.26.336.1154",
-                      "programa":  "0.26.335.1653"
+                      "versao":  "0.26.347.1928",
+                      "programa":  "0.26.347.1815"
                   },
     "versao":  1,
     "tela":  {
@@ -503,7 +503,8 @@
                                           "campo":  "clinum",
                                           "titulo":  "C",
                                           "largura":  34,
-                                          "alinhamento":  "left"
+                                          "alinhamento":  "left",
+                                          "ligacao":  "dashboard:PfAqQfKVw-4tIXOXQ-yveA?ParCli={clinum}"
                                       },
                                       {
                                           "campo":  "cliente",
@@ -564,6 +565,7 @@
                                       "campo":  "clinum"
                                   },
                       "totais":  false,
+                      "ordenavel":  false,
                       "letra":  10.5,
                       "alturaLinha":  24,
                       "alturaCabecalho":  20,
