@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "1_KkX5nWyXiyFMiqOdbmAg",
-                      "versao":  "0.26.357.1332",
-                      "programa":  "0.26.357.1317"
+                      "versao":  "0.26.357.1519",
+                      "programa":  "0.26.357.1515"
                   },
     "versao":  1,
     "tela":  {
@@ -41,7 +41,7 @@
     "fontes":  [
                    {
                        "nome":  "relatorios",
-                       "sql":  "-- Fonte \"relatorios\" do dashboard DM BI - Resumo, a partir da vista materializada ltable: o tempo de cada relatório por tipo e\n-- por estado da faturação, sem férias nem faltas, só com o que os cartões e os gráficos usam. Traz também o período anterior\n-- (os mesmos dias, logo antes de @Desde), para comparar as horas: essas linhas têm atual = 0, só o tempoanterior preenchido\n-- e somam-se por técnico, cliente e tipo (sem dia nem relatório). Agrupa-se aqui para ler menos linhas.\nSELECT\n    CASE WHEN p.atual = 1 THEN p.dia END                  AS data,\n    p.atual,\n    l.\"cab.tecnico\"                                       AS tecnico,\n    l.\"cab.clinum\"::bigint                                AS clinum,\n    coalesce(l.\"cli.clinome\", l.\"cab.clinome\")            AS cliente,       -- o nome da ficha, igual ao da fonte \"contratos\"\n    CASE WHEN p.atual = 1 THEN l.\"cab.relnum\" END         AS relnum,\n    CASE l.\"lin.intervencao\"\n        WHEN \u0027ASSISTENCIA_CON\u0027 THEN \u0027Contrato (ACT)\u0027 WHEN \u0027ASSISTENCIA_TEC\u0027 THEN \u0027Assistência (ATE)\u0027\n        WHEN \u0027INTERNO\u0027 THEN \u0027Interno (INT)\u0027 WHEN \u0027VIAGEM\u0027 THEN \u0027Viagem (VIA)\u0027 ELSE \u0027Outros\u0027 END AS grupo,\n    CASE WHEN p.atual = 1 THEN CASE WHEN l.\"cab.tday\" \u003e 5 THEN \u0027DD\u0027 ELSE \u0027DT\u0027 END END AS diatipo, -- DD = descanso, DT = trabalho\n    CASE WHEN p.atual = 1 THEN p.dia::text || \u0027 \u0027 || l.\"cab.tecnico\" END AS diatecnico, -- contar = dias de trabalho de todos os técnicos\n    CASE WHEN p.atual = 1 AND l.\"cab.dwdays\" \u003c 4 THEN l.\"cab.relnum\" END AS relnumatempo, -- fechado até 3 dias úteis (como cab.dwdayso)\n    CASE WHEN p.atual = 1 THEN CASE lower(trim(l.\"lin.faclin\"::text)) WHEN \u0027sim\u0027 THEN \u0027Sim\u0027 WHEN \u0027não\u0027 THEN \u0027Não\u0027\n        ELSE \u0027Por decidir\u0027 END END                        AS faturar,       -- o que não é Sim nem Não ainda está por decidir\n    sum(CASE WHEN p.atual = 1 THEN p.segundos END)        AS tempo,\n    sum(CASE WHEN p.atual = 0 THEN p.segundos END)        AS tempoanterior,\n    sum(CASE WHEN p.atual = 1 AND l.\"lin.intervencao\" IN (\u0027ASSISTENCIA_TEC\u0027, \u0027ASSISTENCIA_CON\u0027, \u0027ASSISTENCIA_TOC\u0027, \u0027CORRECAO_ERRO\u0027, \u0027FORMACAO\u0027)\n         THEN p.segundos ELSE 0 END)                      AS tempocliente,\n    sum(CASE WHEN p.atual = 1 AND l.\"lin.intervencao\" = \u0027INTERNO\u0027 THEN p.segundos ELSE 0 END) AS tempointerno\nFROM ltable AS l\nCROSS JOIN LATERAL (SELECT\n    l.\"lin.rdata\"::date                                   AS dia,\n    CASE WHEN l.\"lin.rdata\"::date \u003e= @Desde::date THEN 1 ELSE 0 END AS atual,\n    substring(l.\"lin.htotlin\"::text, 1, 2)::int * 3600\n      + substring(l.\"lin.htotlin\"::text, 4, 2)::int * 60  AS segundos) AS p  -- lin.tlin\nWHERE l.\"lin.rdata\"::date BETWEEN @Desde::date - (@Ate::date - @Desde::date + 1) AND @Ate::date\n  AND coalesce(l.\"lin.intervencao\", \u0027\u0027) NOT IN (\u0027FERIAS\u0027, \u0027FALTAS\u0027)\nGROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11"
+                       "sql":  "-- Fonte \"relatorios\" do dashboard DM BI - Resumo, a partir da vista materializada ltable: o tempo de cada relatório por tipo e\n-- por estado da faturação, sem férias nem faltas, só com o que os cartões e os gráficos usam. Traz também o período anterior\n-- (os mesmos dias, logo antes de @Desde), para comparar as horas: essas linhas têm atual = 0, só o tempoanterior preenchido\n-- e somam-se por técnico, cliente e tipo (sem dia nem relatório). Agrupa-se aqui para ler menos linhas.\nSELECT\n    CASE WHEN p.atual = 1 THEN p.dia END                  AS data,\n    p.atual,\n    l.\"cab.tecnico\"                                       AS tecnico,\n    l.\"cab.clinum\"::bigint                                AS clinum,\n    coalesce(l.\"cli.clinome\", l.\"cab.clinome\")            AS cliente,       -- o nome da ficha, igual ao da fonte \"contratos\"\n    CASE WHEN p.atual = 1 THEN l.\"cab.relnum\" END         AS relnum,\n    CASE l.\"lin.intervencao\"\n        WHEN \u0027ASSISTENCIA_CON\u0027 THEN \u0027Contrato (ACT)\u0027 WHEN \u0027ASSISTENCIA_TEC\u0027 THEN \u0027Assistência (ATE)\u0027\n        WHEN \u0027INTERNO\u0027 THEN \u0027Interno (INT)\u0027 WHEN \u0027VIAGEM\u0027 THEN \u0027Viagem (VIA)\u0027 ELSE \u0027Outros\u0027 END AS grupo,\n    CASE WHEN p.atual = 1 THEN CASE WHEN l.\"cab.tday\" \u003e 5 THEN \u0027DD\u0027 ELSE \u0027DT\u0027 END END AS diatipo, -- DD = descanso, DT = trabalho\n    CASE WHEN p.atual = 1 THEN p.dia::text || \u0027 \u0027 || l.\"cab.tecnico\" END AS diatecnico, -- contar = dias de trabalho de todos os técnicos\n    CASE WHEN p.atual = 1 AND l.\"cab.dsdays\" \u003c 4 THEN l.\"cab.relnum\" END AS relnumatempo, -- fechado até 3 dias seguidos\n    CASE WHEN p.atual = 1 THEN CASE lower(trim(l.\"lin.faclin\"::text)) WHEN \u0027sim\u0027 THEN \u0027Sim\u0027 WHEN \u0027não\u0027 THEN \u0027Não\u0027\n        ELSE \u0027Por decidir\u0027 END END                        AS faturar,       -- o que não é Sim nem Não ainda está por decidir\n    sum(CASE WHEN p.atual = 1 THEN p.segundos END)        AS tempo,\n    sum(CASE WHEN p.atual = 0 THEN p.segundos END)        AS tempoanterior,\n    sum(CASE WHEN p.atual = 1 AND l.\"lin.intervencao\" IN (\u0027ASSISTENCIA_TEC\u0027, \u0027ASSISTENCIA_CON\u0027, \u0027ASSISTENCIA_TOC\u0027, \u0027CORRECAO_ERRO\u0027, \u0027FORMACAO\u0027)\n         THEN p.segundos ELSE 0 END)                      AS tempocliente,\n    sum(CASE WHEN p.atual = 1 AND l.\"lin.intervencao\" = \u0027INTERNO\u0027 THEN p.segundos ELSE 0 END) AS tempointerno\nFROM ltable AS l\nCROSS JOIN LATERAL (SELECT\n    l.\"lin.rdata\"::date                                   AS dia,\n    CASE WHEN l.\"lin.rdata\"::date \u003e= @Desde::date THEN 1 ELSE 0 END AS atual,\n    substring(l.\"lin.htotlin\"::text, 1, 2)::int * 3600\n      + substring(l.\"lin.htotlin\"::text, 4, 2)::int * 60  AS segundos) AS p  -- lin.tlin\nWHERE l.\"lin.rdata\"::date BETWEEN @Desde::date - (@Ate::date - @Desde::date + 1) AND @Ate::date\n  AND coalesce(l.\"lin.intervencao\", \u0027\u0027) NOT IN (\u0027FERIAS\u0027, \u0027FALTAS\u0027)\nGROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11"
                    },
                    {
                        "nome":  "contratos",
@@ -263,7 +263,7 @@
                   {
                       "id":  "kATempo",
                       "tipo":  "kpi",
-                      "titulo":  "Relatórios fechados até 3 dias úteis",
+                      "titulo":  "Relatórios fechados até 3 dias seguidos",
                       "fonte":  "relatorios",
                       "valor":  {
                                     "formula":  "contagemDistinta(relnumatempo) / contagemDistinta(relnum)",
@@ -423,6 +423,88 @@
                       "eixoValores":  false,
                       "barrasLargas":  true,
                       "cor":  "#6C8AE6",
+                      "cores":  [
+                                    {
+                                        "op":  "=",
+                                        "valor":  "Ricardo Stuart",
+                                        "cor":  "#ab47bc"
+                                    },
+                                    {
+                                        "op":  "=",
+                                        "valor":  "José Augusto Dias",
+                                        "cor":  "#ff8c00"
+                                    },
+                                    {
+                                        "op":  "=",
+                                        "valor":  "Carolina Pereira",
+                                        "cor":  "#1565c0"
+                                    },
+                                    {
+                                        "op":  "=",
+                                        "valor":  "Sérgio Fernandes",
+                                        "cor":  "#2196f3"
+                                    },
+                                    {
+                                        "op":  "=",
+                                        "valor":  "José Rossas",
+                                        "cor":  "#f44336"
+                                    },
+                                    {
+                                        "op":  "=",
+                                        "valor":  "Pedro Costa",
+                                        "cor":  "#81c784"
+                                    },
+                                    {
+                                        "op":  "=",
+                                        "valor":  "Sara Vilasboas",
+                                        "cor":  "#ffd54f"
+                                    },
+                                    {
+                                        "op":  "=",
+                                        "valor":  "Andreia Sobral",
+                                        "cor":  "#ffab91"
+                                    },
+                                    {
+                                        "op":  "=",
+                                        "valor":  "Vera Alves",
+                                        "cor":  "#f8c4b8"
+                                    },
+                                    {
+                                        "op":  "=",
+                                        "valor":  "Consultor Contabilístico",
+                                        "cor":  "#eef2c4"
+                                    },
+                                    {
+                                        "op":  "=",
+                                        "valor":  "Andreia Lima",
+                                        "cor":  "#7cfc00"
+                                    },
+                                    {
+                                        "op":  "=",
+                                        "valor":  "Jorge Torres",
+                                        "cor":  "#3fe8f0"
+                                    },
+                                    {
+                                        "op":  "=",
+                                        "valor":  "Consultor",
+                                        "cor":  "#b0b0b0"
+                                    },
+                                    {
+                                        "op":  "=",
+                                        "valor":  "Domingos Costa",
+                                        "cor":  "#ffff66"
+                                    },
+                                    {
+                                        "op":  "=",
+                                        "valor":  "Catarina Barros",
+                                        "cor":  "#e1d5f0"
+                                    },
+                                    {
+                                        "op":  "=",
+                                        "valor":  "Bruna Sampaio",
+                                        "cor":  "#e57373"
+                                    }
+                                ],
                       "filtroMestre":  true,
                       "layout":  {
                                      "x":  108,
