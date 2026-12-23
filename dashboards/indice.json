@@ -1,13 +1,22 @@
 {
     "dashboards":  [
                        {
+                           "codigo":  "1_KkX5nWyXiyFMiqOdbmAg",
+                           "titulo":  "DM BI - Resumo",
+                           "versao":  "0.26.357.1014",
+                           "ficheiro":  "DM BI - Resumo_1_KkX5nWyXiyFMiqOdbmAg.json",
+                           "notas":  "Dashboard novo: KPI do período e dos contratos",
+                           "programa":  "0.26.353.1722",
+                           "ordem":  1
+                       },
+                       {
                            "codigo":  "QMLR-mfEIHksZl7n0UU_og",
                            "titulo":  "DM BI - Relatórios",
                            "versao":  "0.26.347.1928",
                            "ficheiro":  "DM BI - Relatórios_QMLR-mfEIHksZl7n0UU_og.json",
                            "notas":  "Nº de cliente abre a Análise Cliente Goformz; fichas de cliente sem ordenação",
                            "programa":  "0.26.347.1815",
-                           "ordem":  1
+                           "ordem":  2
                        },
                        {
                            "codigo":  "vVB9rfHLuvGX4nSLpBkMuA",
@@ -16,7 +25,7 @@
                            "ficheiro":  "DM BI - Indicadores Técnico_vVB9rfHLuvGX4nSLpBkMuA.json",
                            "notas":  "Dif (dias até ao fecho) calculado como no Looker (divisão inteira por 7).",
                            "programa":  "0.26.335.1653",
-                           "ordem":  2
+                           "ordem":  3
                        },
                        {
                            "codigo":  "ZVQI4uU4FykH9N321GHMCg",
@@ -25,7 +34,7 @@
                            "ficheiro":  "DM BI - Gráficos Técnico_ZVQI4uU4FykH9N321GHMCg.json",
                            "notas":  "Dif (dias até ao fecho) calculado como no Looker (divisão inteira por 7).",
                            "programa":  "0.26.335.1653",
-                           "ordem":  3
+                           "ordem":  4
                        },
                        {
                            "codigo":  "PTI3M6z3tmWY1ftDZEpQBw",
@@ -34,7 +43,7 @@
                            "ficheiro":  "DM BI - Gráficos Ano_PTI3M6z3tmWY1ftDZEpQBw.json",
                            "notas":  "Dif (dias até ao fecho) calculado como no Looker (divisão inteira por 7).",
                            "programa":  "0.26.335.1653",
-                           "ordem":  4
+                           "ordem":  5
                        },
                        {
                            "codigo":  "MOonlVH8EJFFpSlnIrUtFg",
@@ -43,7 +52,7 @@
                            "ficheiro":  "DM BI - Análise Cliente_MOonlVH8EJFFpSlnIrUtFg.json",
                            "notas":  "Nº de cliente abre a Análise Cliente Goformz; fichas de cliente sem ordenação",
                            "programa":  "0.26.347.1815",
-                           "ordem":  5
+                           "ordem":  6
                        },
                        {
                            "codigo":  "0ZxHO4FeYtOCE7uBh4f5rQ",
@@ -52,7 +61,7 @@
                            "ficheiro":  "DM BI - Clientes_0ZxHO4FeYtOCE7uBh4f5rQ.json",
                            "notas":  "Nº de cliente abre a Análise Cliente Goformz; fichas de cliente sem ordenação",
                            "programa":  "0.26.347.1815",
-                           "ordem":  6
+                           "ordem":  7
                        },
                        {
                            "codigo":  "PfAqQfKVw-4tIXOXQ-yveA",
@@ -61,7 +70,7 @@
                            "ficheiro":  "DM BI - Análise Cliente Goformz_PfAqQfKVw-4tIXOXQ-yveA.json",
                            "notas":  "Nº de cliente abre a Análise Cliente Goformz; fichas de cliente sem ordenação",
                            "programa":  "0.26.347.1815",
-                           "ordem":  7
+                           "ordem":  8
                        },
                        {
                            "codigo":  "IRYUmGvxU5QVPYvwBvOQ4w",
@@ -70,7 +79,7 @@
                            "ficheiro":  "DM BI - Análise de Contratos_IRYUmGvxU5QVPYvwBvOQ4w.json",
                            "notas":  "Nº de cliente abre a Análise Cliente Goformz; fichas de cliente sem ordenação",
                            "programa":  "0.26.347.1815",
-                           "ordem":  8
+                           "ordem":  9
                        },
                        {
                            "codigo":  "yDdrkfENPzKYUnhTWnnZWg",
@@ -79,7 +88,7 @@
                            "ficheiro":  "DM BI - Análise ClienteAno_yDdrkfENPzKYUnhTWnnZWg.json",
                            "notas":  "Nº de cliente abre a Análise Cliente Goformz; fichas de cliente sem ordenação",
                            "programa":  "0.26.347.1815",
-                           "ordem":  9
+                           "ordem":  10
                        },
                        {
                            "codigo":  "KBprviHVeRxhShTM9e9rzw",
@@ -88,7 +97,7 @@
                            "ficheiro":  "DM BI - Análise ClienteTécnico_KBprviHVeRxhShTM9e9rzw.json",
                            "notas":  "Nº de cliente abre a Análise Cliente Goformz; fichas de cliente sem ordenação",
                            "programa":  "0.26.347.1815",
-                           "ordem":  10
+                           "ordem":  11
                        }
                    ]
 }
