@@ -3,10 +3,10 @@
                        {
                            "codigo":  "1_KkX5nWyXiyFMiqOdbmAg",
                            "titulo":  "DM BI - Resumo",
-                           "versao":  "0.26.357.1014",
+                           "versao":  "0.26.357.1248",
                            "ficheiro":  "DM BI - Resumo_1_KkX5nWyXiyFMiqOdbmAg.json",
-                           "notas":  "Dashboard novo: KPI do período e dos contratos",
-                           "programa":  "0.26.353.1722",
+                           "notas":  "Contratos com as mesmas contas da Análise de Contratos; horas por decidir no cartão Horas a faturar",
+                           "programa":  "0.26.357.1241",
                            "ordem":  1
                        },
                        {

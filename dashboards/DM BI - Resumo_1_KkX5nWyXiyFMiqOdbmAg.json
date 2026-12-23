@@ -1,8 +1,8 @@
 {
     "dashboard":  {
                       "codigo":  "1_KkX5nWyXiyFMiqOdbmAg",
-                      "versao":  "0.26.357.1014",
-                      "programa":  "0.26.353.1722"
+                      "versao":  "0.26.357.1248",
+                      "programa":  "0.26.357.1241"
                   },
     "versao":  1,
     "tela":  {
@@ -30,8 +30,8 @@
     "alinharParametros":  555,
     "periodo":  {
                     "desde":  {
-                                  "unidade":  "meses",
-                                  "valor":  -11
+                                  "unidade":  "dias",
+                                  "valor":  -365
                               },
                     "ate":  {
                                 "unidade":  "dias",
@@ -41,11 +41,11 @@
     "fontes":  [
                    {
                        "nome":  "relatorios",
-                       "sql":  "-- Fonte \"relatorios\" do dashboard DM BI - Resumo: uma linha por linha de relatório (vista materializada ltable), sem férias\n-- nem faltas, só com o que os cartões e os gráficos usam. Traz também o período anterior (os mesmos dias, logo antes de\n-- @Desde), para a comparação das horas: essas linhas têm atual = 0 e só o tempoanterior preenchido.\nSELECT\n    l.\"lin.rdata\"::date                                   AS data,\n    p.atual,\n    l.\"cab.tecnico\"                                       AS tecnico,\n    l.\"cab.clinum\"::bigint                                AS clinum,\n    coalesce(l.\"cli.clinome\", l.\"cab.clinome\")            AS cliente,       -- o nome da ficha, igual ao da fonte \"contratos\"\n    l.\"cab.relnum\"                                        AS relnum,\n    CASE l.\"lin.intervencao\"\n        WHEN \u0027ASSISTENCIA_CON\u0027 THEN \u0027Contrato (ACT)\u0027 WHEN \u0027ASSISTENCIA_TEC\u0027 THEN \u0027Assistência (ATE)\u0027\n        WHEN \u0027INTERNO\u0027 THEN \u0027Interno (INT)\u0027 WHEN \u0027VIAGEM\u0027 THEN \u0027Viagem (VIA)\u0027 ELSE \u0027Outros\u0027 END AS grupo,\n    CASE WHEN l.\"cab.tday\" \u003e 5 THEN \u0027DD\u0027 ELSE \u0027DT\u0027 END    AS diatipo,       -- DD = descanso, DT = trabalho\n    l.\"lin.rdata\"::date::text || \u0027 \u0027 || l.\"cab.tecnico\"   AS diatecnico,    -- contar = dias de trabalho de todos os técnicos\n    CASE WHEN l.\"cab.dwdays\" \u003c 4 THEN l.\"cab.relnum\" END  AS relnumatempo,  -- fechado até 3 dias úteis (como cab.dwdayso)\n    CASE WHEN lower(l.\"lin.faclin\"::text) IN (\u0027sim\u0027, \u0027s\u0027, \u0027yes\u0027, \u0027true\u0027, \u00271\u0027) THEN 1 ELSE 0 END AS faturar,\n    CASE WHEN p.atual = 1 THEN p.segundos END             AS tempo,\n    CASE WHEN p.atual = 0 THEN p.segundos END             AS tempoanterior,\n    CASE WHEN p.atual = 1 AND l.\"lin.intervencao\" IN (\u0027ASSISTENCIA_TEC\u0027, \u0027ASSISTENCIA_CON\u0027, \u0027ASSISTENCIA_TOC\u0027, \u0027CORRECAO_ERRO\u0027, \u0027FORMACAO\u0027)\n         THEN p.segundos ELSE 0 END                       AS tempocliente,\n    CASE WHEN p.atual = 1 AND l.\"lin.intervencao\" = \u0027INTERNO\u0027 THEN p.segundos ELSE 0 END AS tempointerno\nFROM ltable AS l\nCROSS JOIN LATERAL (SELECT\n    CASE WHEN l.\"lin.rdata\"::date \u003e= @Desde::date THEN 1 ELSE 0 END AS atual,\n    substring(l.\"lin.htotlin\"::text, 1, 2)::int * 3600\n      + substring(l.\"lin.htotlin\"::text, 4, 2)::int * 60  AS segundos) AS p  -- lin.tlin\nWHERE l.\"lin.rdata\"::date BETWEEN @Desde::date - (@Ate::date - @Desde::date + 1) AND @Ate::date\n  AND coalesce(l.\"lin.intervencao\", \u0027\u0027) NOT IN (\u0027FERIAS\u0027, \u0027FALTAS\u0027)"
+                       "sql":  "-- Fonte \"relatorios\" do dashboard DM BI - Resumo, a partir da vista materializada ltable: o tempo de cada relatório por tipo e\n-- por estado da faturação, sem férias nem faltas, só com o que os cartões e os gráficos usam. Traz também o período anterior\n-- (os mesmos dias, logo antes de @Desde), para comparar as horas: essas linhas têm atual = 0, só o tempoanterior preenchido\n-- e somam-se por técnico, cliente e tipo (sem dia nem relatório). Agrupa-se aqui para ler menos linhas.\nSELECT\n    CASE WHEN p.atual = 1 THEN p.dia END                  AS data,\n    p.atual,\n    l.\"cab.tecnico\"                                       AS tecnico,\n    l.\"cab.clinum\"::bigint                                AS clinum,\n    coalesce(l.\"cli.clinome\", l.\"cab.clinome\")            AS cliente,       -- o nome da ficha, igual ao da fonte \"contratos\"\n    CASE WHEN p.atual = 1 THEN l.\"cab.relnum\" END         AS relnum,\n    CASE l.\"lin.intervencao\"\n        WHEN \u0027ASSISTENCIA_CON\u0027 THEN \u0027Contrato (ACT)\u0027 WHEN \u0027ASSISTENCIA_TEC\u0027 THEN \u0027Assistência (ATE)\u0027\n        WHEN \u0027INTERNO\u0027 THEN \u0027Interno (INT)\u0027 WHEN \u0027VIAGEM\u0027 THEN \u0027Viagem (VIA)\u0027 ELSE \u0027Outros\u0027 END AS grupo,\n    CASE WHEN p.atual = 1 THEN CASE WHEN l.\"cab.tday\" \u003e 5 THEN \u0027DD\u0027 ELSE \u0027DT\u0027 END END AS diatipo, -- DD = descanso, DT = trabalho\n    CASE WHEN p.atual = 1 THEN p.dia::text || \u0027 \u0027 || l.\"cab.tecnico\" END AS diatecnico, -- contar = dias de trabalho de todos os técnicos\n    CASE WHEN p.atual = 1 AND l.\"cab.dwdays\" \u003c 4 THEN l.\"cab.relnum\" END AS relnumatempo, -- fechado até 3 dias úteis (como cab.dwdayso)\n    CASE WHEN p.atual = 1 THEN CASE lower(trim(l.\"lin.faclin\"::text)) WHEN \u0027sim\u0027 THEN \u0027Sim\u0027 WHEN \u0027não\u0027 THEN \u0027Não\u0027\n        ELSE \u0027Por decidir\u0027 END END                        AS faturar,       -- o que não é Sim nem Não ainda está por decidir\n    sum(CASE WHEN p.atual = 1 THEN p.segundos END)        AS tempo,\n    sum(CASE WHEN p.atual = 0 THEN p.segundos END)        AS tempoanterior,\n    sum(CASE WHEN p.atual = 1 AND l.\"lin.intervencao\" IN (\u0027ASSISTENCIA_TEC\u0027, \u0027ASSISTENCIA_CON\u0027, \u0027ASSISTENCIA_TOC\u0027, \u0027CORRECAO_ERRO\u0027, \u0027FORMACAO\u0027)\n         THEN p.segundos ELSE 0 END)                      AS tempocliente,\n    sum(CASE WHEN p.atual = 1 AND l.\"lin.intervencao\" = \u0027INTERNO\u0027 THEN p.segundos ELSE 0 END) AS tempointerno\nFROM ltable AS l\nCROSS JOIN LATERAL (SELECT\n    l.\"lin.rdata\"::date                                   AS dia,\n    CASE WHEN l.\"lin.rdata\"::date \u003e= @Desde::date THEN 1 ELSE 0 END AS atual,\n    substring(l.\"lin.htotlin\"::text, 1, 2)::int * 3600\n      + substring(l.\"lin.htotlin\"::text, 4, 2)::int * 60  AS segundos) AS p  -- lin.tlin\nWHERE l.\"lin.rdata\"::date BETWEEN @Desde::date - (@Ate::date - @Desde::date + 1) AND @Ate::date\n  AND coalesce(l.\"lin.intervencao\", \u0027\u0027) NOT IN (\u0027FERIAS\u0027, \u0027FALTAS\u0027)\nGROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11"
                    },
                    {
                        "nome":  "contratos",
-                       "sql":  "-- Fonte \"contratos\" do dashboard DM BI - Resumo: um cliente por linha, só os que têm horas de contrato, com o gasto no ano de\n-- contrato em curso. Não usa as datas da barra: o ano começa no dia e mês do início do contrato (deste ano, ou do anterior\n-- se esse dia ainda não chegou); sem data de início, são os últimos 12 meses.\n-- As datas e as horas do contrato são texto na tabela clientes: o que não for uma data ou um número conta como vazio.\nWITH ficha AS (\n    SELECT\n        c.clinum::text::bigint                            AS clinum,\n        c.clinome                                         AS cliente,\n        c.clicontratos                                    AS contrato,\n        c.clidatafimcontrato::text                        AS fimcontrato,\n        CASE WHEN trim(c.clinhorascontrato::text) ~ \u0027^[0-9]+([.,][0-9]+)?$\u0027\n             THEN replace(trim(c.clinhorascontrato::text), \u0027,\u0027, \u0027.\u0027)::numeric END AS horas,\n        CASE WHEN trim(c.clindeslocacontrato::text) ~ \u0027^[0-9]+$\u0027\n             THEN trim(c.clindeslocacontrato::text)::int END AS deslocacoes,\n        -- (o dia soma-se ao dia 1 do mês: 29/02 num ano comum dá 01/03, em vez de erro)\n        CASE WHEN c.clidatainicontrato::text ~ \u0027^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])\u0027\n             THEN make_date(EXTRACT(YEAR FROM CURRENT_DATE)::int, substr(c.clidatainicontrato::text, 4, 2)::int, 1)\n                    + substr(c.clidatainicontrato::text, 1, 2)::int - 1 END AS aniversario,\n        CASE WHEN c.clidatafimcontrato::text ~ \u0027^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[1-9][0-9]{3}$\u0027\n             THEN make_date(substr(c.clidatafimcontrato::text, 7, 4)::int, substr(c.clidatafimcontrato::text, 4, 2)::int, 1)\n                    + substr(c.clidatafimcontrato::text, 1, 2)::int - 1 END AS fim\n    FROM public.clientes AS c\n    WHERE c.clinum::text ~ \u0027^[1-9][0-9]*$\u0027\n), ano AS (\n    SELECT f.*, (CASE WHEN f.aniversario IS NULL THEN CURRENT_DATE + 1 - INTERVAL \u00271 year\u0027\n                      WHEN f.aniversario \u003e CURRENT_DATE THEN f.aniversario - INTERVAL \u00271 year\u0027\n                      ELSE f.aniversario END)::date       AS desde\n    FROM ficha AS f\n    WHERE f.horas \u003e 0\n), uso AS (\n    SELECT\n        a.clinum,\n        max(l.\"lin.rdata\"::date)                          AS ultimo,\n        coalesce(sum(substring(l.\"lin.htotlin\"::text, 1, 2)::int * 3600 + substring(l.\"lin.htotlin\"::text, 4, 2)::int * 60)\n            FILTER (WHERE l.\"lin.intervencao\" = \u0027ASSISTENCIA_CON\u0027 AND l.\"lin.rdata\"::date \u003e= a.desde), 0) AS gasto,\n        count(DISTINCT l.\"lin.rdata\"::date)\n            FILTER (WHERE l.\"lin.intervencao\" = \u0027VIAGEM\u0027 AND l.\"lin.rdata\"::date \u003e= a.desde) AS viagens\n    FROM ano AS a\n    JOIN ltable AS l ON l.\"cab.clinum\" = a.clinum\n    WHERE l.\"lin.rdata\"::date \u003c= CURRENT_DATE\n    GROUP BY a.clinum\n)\nSELECT\n    a.clinum,\n    a.cliente,\n    a.contrato,\n    a.fimcontrato,\n    a.desde                                               AS anocontrato,   -- início do ano de contrato em curso\n    a.horas                                               AS horascontrato,\n    coalesce(u.gasto, 0)                                  AS gasto,         -- segundos de ACT no ano de contrato\n    coalesce(u.gasto, 0) / (a.horas * 3600)               AS percgasto,\n    (CURRENT_DATE - a.desde + 1)::numeric / ((a.desde + INTERVAL \u00271 year\u0027)::date - a.desde) AS percano, -- parte do ano já passada\n    coalesce(u.viagens, 0)                                AS viagens,       -- dias com deslocação\n    a.deslocacoes                                         AS deslocacoescontrato,\n    u.ultimo                                              AS ultimorelatorio,\n    CASE WHEN a.fim \u003c CURRENT_DATE THEN 0 ELSE 1 END      AS emvigor,       -- sem data de fim: em vigor\n    CASE WHEN coalesce(u.ultimo, DATE \u00271900-01-01\u0027) \u003c CURRENT_DATE - 90 THEN 1 ELSE 0 END AS parado\nFROM ano AS a\nLEFT JOIN uso AS u ON u.clinum = a.clinum"
+                       "sql":  "-- Fonte \"contratos\" do dashboard DM BI - Resumo: um cliente por linha, só os que têm horas de contrato, com as mesmas contas da\n-- \"DM BI - Análise de Contratos\" (página 8): o contrato e as datas como estão na ficha e o que se gastou no período da barra\n-- (@Desde a @Ate): horas ACT e ATE, dias com deslocação e % das horas do contrato.\n-- Entram os clientes com relatórios no período, como na página 8, e os que têm a data de fim por chegar mesmo sem relatórios\n-- (para o cartão dos contratos sem relatórios). As datas e as horas são texto na tabela clientes: o que não for uma data ou\n-- um número conta como vazio.\nWITH ficha AS (\n    SELECT\n        c.clinum::text::bigint                            AS clinum,\n        c.clinome                                         AS cliente,\n        c.clicontratos                                    AS contrato,\n        c.clidatainicontrato::text                        AS iniciocontrato,\n        c.clidatafimcontrato::text                        AS fimcontrato,\n        c.clindeslocacontrato::text                       AS deslocacoescontrato,\n        CASE WHEN trim(c.clinhorascontrato::text) ~ \u0027^[0-9]+([.,][0-9]+)?$\u0027\n             THEN replace(trim(c.clinhorascontrato::text), \u0027,\u0027, \u0027.\u0027)::numeric END AS horas,\n        -- (o dia soma-se ao dia 1 do mês: um 31/02 escrito por engano não dá erro)\n        CASE WHEN c.clidatafimcontrato::text ~ \u0027^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[1-9][0-9]{3}$\u0027\n             THEN make_date(substr(c.clidatafimcontrato::text, 7, 4)::int, substr(c.clidatafimcontrato::text, 4, 2)::int, 1)\n                    + substr(c.clidatafimcontrato::text, 1, 2)::int - 1 END AS fim\n    FROM public.clientes AS c\n    WHERE c.clinum::text ~ \u0027^[1-9][0-9]*$\u0027\n), uso AS (\n    SELECT\n        l.\"cab.clinum\"::bigint                            AS clinum,\n        max(l.\"lin.rdata\"::date)                          AS ultimo,\n        count(*) FILTER (WHERE p.noperiodo)               AS linhas,\n        sum(p.segundos) FILTER (WHERE p.noperiodo AND l.\"lin.intervencao\" = \u0027ASSISTENCIA_CON\u0027) AS tempoact,\n        sum(p.segundos) FILTER (WHERE p.noperiodo AND l.\"lin.intervencao\" = \u0027ASSISTENCIA_TEC\u0027) AS tempoate,\n        count(DISTINCT l.\"cab.rdata\"::date) FILTER (WHERE p.noperiodo AND l.\"lin.intervencao\" = \u0027VIAGEM\u0027) AS viagens\n    FROM ltable AS l\n    CROSS JOIN LATERAL (SELECT\n        l.\"lin.rdata\"::date \u003e= @Desde::date               AS noperiodo,\n        substring(l.\"lin.htotlin\"::text, 1, 2)::int * 3600 + substring(l.\"lin.htotlin\"::text, 4, 2)::int * 60 AS segundos) AS p\n    -- Pelo menos os últimos 90 dias, mesmo com um período mais curto (para saber quem não tem relatórios).\n    WHERE l.\"lin.rdata\"::date BETWEEN least(@Desde::date, @Ate::date - 90) AND @Ate::date\n    GROUP BY 1\n)\nSELECT\n    f.clinum, f.cliente, f.contrato, f.iniciocontrato, f.fimcontrato, f.deslocacoescontrato,\n    coalesce(u.viagens, 0)                                AS viagens,       -- dias com deslocação (tot.cddesloca2)\n    f.horas                                               AS horascontrato,\n    coalesce(u.tempoact, 0) / (f.horas * 3600)            AS percact,       -- lin.tlinactper\n    coalesce(u.tempoact, 0)                               AS tempoact,\n    coalesce(u.tempoate, 0)                               AS tempoate,\n    u.ultimo                                              AS ultimorelatorio,\n    CASE WHEN coalesce(u.ultimo, DATE \u00271900-01-01\u0027) \u003c @Ate::date - 90 THEN 1 ELSE 0 END AS parado\nFROM ficha AS f\nLEFT JOIN uso AS u ON u.clinum = f.clinum\nWHERE f.horas \u003e 0 AND (u.linhas \u003e 0 OR f.fim \u003e= @Ate::date)"
                    }
                ],
     "itens":  [
@@ -292,9 +292,17 @@
                       "alinhamentoTitulo":  "center",
                       "letraValor":  27,
                       "corValor":  "#000000",
-                      "filtro":  "[atual] = 1 And [faturar] = 1",
+                      "filtro":  "[atual] = 1 And [faturar] = \u0027Sim\u0027",
                       "filtrarAoClicar":  true,
                       "vazio":  "00:00",
+                      "segundoValor":  {
+                                           "campo":  "tempo",
+                                           "agregacao":  "soma",
+                                           "formato":  "duracaoHM",
+                                           "titulo":  "Horas",
+                                           "rotulo":  "por decidir",
+                                           "filtro":  "[atual] = 1 And [faturar] = \u0027Por decidir\u0027"
+                                       },
                       "marcador":  "#2196F3",
                       "layout":  {
                                      "x":  150,
@@ -317,7 +325,7 @@
                       "alinhamentoTitulo":  "center",
                       "letraValor":  27,
                       "corValor":  "#000000",
-                      "filtro":  "[percgasto] \u003e= 0.8",
+                      "filtro":  "[percact] \u003e= 0.8",
                       "vazio":  "0",
                       "filtrarAoClicar":  true,
                       "grupoFiltro":  "contratos",
@@ -343,7 +351,7 @@
                       "alinhamentoTitulo":  "center",
                       "letraValor":  27,
                       "corValor":  "#000000",
-                      "filtro":  "[emvigor] = 1 And [parado] = 1",
+                      "filtro":  "[parado] = 1",
                       "vazio":  "0",
                       "filtrarAoClicar":  true,
                       "grupoFiltro":  "contratos",
@@ -478,7 +486,7 @@
                   {
                       "id":  "tContratos",
                       "tipo":  "tabela",
-                      "titulo":  "Contratos: horas gastas no ano de contrato em curso",
+                      "titulo":  "Contratos: horas gastas no período",
                       "fonte":  "contratos",
                       "colunas":  [
                                       {
@@ -499,42 +507,50 @@
                                       {
                                           "campo":  "contrato",
                                           "titulo":  "Contrato",
-                                          "largura":  270,
+                                          "largura":  225,
                                           "vazio":  ""
                                       },
                                       {
-                                          "campo":  "anocontrato",
-                                          "titulo":  "Ano desde",
+                                          "campo":  "iniciocontrato",
+                                          "titulo":  "Data Ini",
                                           "largura":  80,
                                           "vazio":  ""
                                       },
                                       {
                                           "campo":  "fimcontrato",
-                                          "titulo":  "Fim",
+                                          "titulo":  "Data Fim",
                                           "largura":  80,
                                           "vazio":  ""
                                       },
                                       {
-                                          "campo":  "horascontrato",
-                                          "titulo":  "NHoras",
-                                          "largura":  60,
+                                          "campo":  "deslocacoescontrato",
+                                          "titulo":  "NDesl",
+                                          "largura":  52,
                                           "vazio":  "",
                                           "alinhamento":  "right"
                                       },
                                       {
-                                          "campo":  "gasto",
-                                          "agregacao":  "soma",
-                                          "titulo":  "Gastas",
-                                          "formato":  "duracaoHM",
-                                          "largura":  65,
+                                          "campo":  "viagens",
+                                          "agregacao":  "maximo",
+                                          "titulo":  "Desl",
+                                          "formato":  "inteiro",
+                                          "largura":  45,
+                                          "alinhamento":  "right",
+                                          "zeroVazio":  true
+                                      },
+                                      {
+                                          "campo":  "horascontrato",
+                                          "titulo":  "NHoras",
+                                          "largura":  58,
+                                          "vazio":  "",
                                           "alinhamento":  "right"
                                       },
                                       {
-                                          "campo":  "percgasto",
+                                          "campo":  "percact",
                                           "agregacao":  "maximo",
-                                          "titulo":  "% Horas",
+                                          "titulo":  "% ACT",
                                           "formato":  "percentagem0",
-                                          "largura":  65,
+                                          "largura":  58,
                                           "alinhamento":  "right",
                                           "cores":  [
                                                         {
@@ -558,39 +574,33 @@
                                                     ]
                                       },
                                       {
-                                          "campo":  "percano",
-                                          "agregacao":  "maximo",
-                                          "titulo":  "% Ano",
-                                          "formato":  "percentagem0",
-                                          "largura":  60,
-                                          "alinhamento":  "right"
+                                          "campo":  "tempoact",
+                                          "agregacao":  "soma",
+                                          "titulo":  "Tempo ACT",
+                                          "formato":  "duracaoHM",
+                                          "largura":  92,
+                                          "alinhamento":  "right",
+                                          "zeroVazio":  true
                                       },
                                       {
-                                          "campo":  "deslocacoescontrato",
-                                          "titulo":  "NDesl",
-                                          "largura":  55,
-                                          "vazio":  "",
-                                          "alinhamento":  "right"
-                                      },
-                                      {
-                                          "campo":  "viagens",
-                                          "agregacao":  "maximo",
-                                          "titulo":  "Desl",
-                                          "formato":  "inteiro",
-                                          "largura":  50,
+                                          "campo":  "tempoate",
+                                          "agregacao":  "soma",
+                                          "titulo":  "Tempo ATE",
+                                          "formato":  "duracaoHM",
+                                          "largura":  92,
                                           "alinhamento":  "right",
                                           "zeroVazio":  true
                                       },
                                       {
                                           "campo":  "ultimorelatorio",
                                           "titulo":  "Último relat.",
-                                          "largura":  90,
+                                          "largura":  95,
                                           "vazio":  ""
                                       }
                                   ],
                       "ordenar":  [
                                       {
-                                          "campo":  "percgasto",
+                                          "campo":  "percact",
                                           "desc":  true
                                       },
                                       {
